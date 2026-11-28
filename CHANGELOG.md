@@ -1,0 +1,8 @@
+# Changelog
+
+## v0.1.0 — 2026-11-28
+- First release as its own add-on (before, part of the Neutze's Pantry download).
+- Every price shows as gold, silver and copper, each in its coin's colour with its coin icon (Best Buys, Junk, Repair, Restock), never as a bare copper number.
+- **Split into small add-ons, one job each** (each its own CurseForge project): Neutze's Core (the `NeutzePantry` folder, required by all), Neutze's Pantry (the consumable modules), Glow, Restock, Best Buys, Self Buffs, Repair, Hush and a Suite that installs them all. Your settings stay where they are. If an old folder (NeutzePantry_Alerts, _Repair, _BestBuys, _SelfBuffs) is still installed, the add-on that replaces it stays off and tells you which folder to remove.
+- Options: four categories. **Neutze's Pantry** keeps food, potions and other consumables; **Neutze's Self Buffs** the sleeping bag, campfire, shout, Victory Rush and tracking buttons; **Neutze's Glow** the button highlights (Alerts: glow, stock borders, shopping list, restock); **Neutze QoL** Companion, Stable, Macros, Hush and Repair.
+- New module **Repair** (under Neutze QoL): repairs all your gear when you open a vendor that can repair. Who pays, per character: guild bank first, then your money (default); your money first, then the guild bank; only your money; only the guild bank. Hold Shift to skip. The guild bank pays only where the client supports guild bank repairs, your rank allows it and today's limit covers the bill.
