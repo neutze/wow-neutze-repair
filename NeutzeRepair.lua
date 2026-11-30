@@ -1,5 +1,6 @@
 -- Neutze's Repair: repairs all your gear when you open a vendor that can repair.
--- Who pays (per character): guild bank first, then your money (default) / your money first, then the guild bank /
+-- Who pays (per character): your money first, then the guild bank (default since 2026-11-29: a new player should
+-- never spend the guild's gold without choosing to) / guild bank first, then your money /
 -- only your money / only the guild bank. Hold Shift when opening the vendor to skip.
 -- The guild bank pays only where the client has guild bank repairs and your rank may use them; otherwise those
 -- options fall back to what is left (your money, unless you chose "guild bank only").
@@ -17,7 +18,7 @@ local MODES = {
 local function DB()
   NeutzePantryCharDB = NeutzePantryCharDB or {}
   local d = NeutzePantryCharDB.repair
-  if not d then d = { on = true, mode = "guildfirst", chat = true }; NeutzePantryCharDB.repair = d end
+  if not d then d = { on = true, mode = "minefirst", chat = true }; NeutzePantryCharDB.repair = d end
   return d
 end
 
