@@ -1,6 +1,7 @@
 # Changelog
 
 ## v0.1.0 — 2026-11-30
+- For WoW Forever only: the TOC lists Interface 16001 (Classic Era's 11509 is gone).
 - New installs pay with your own money first, then the guild bank; guild bank first is still one click away.
 - Every Neutze add-on now sits in one group and one category (**Neutze's**) in the AddOns list.
 - First release as its own add-on (before, part of the Neutze's Pantry download).
