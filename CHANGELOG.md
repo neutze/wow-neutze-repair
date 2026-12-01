@@ -1,6 +1,8 @@
 # Changelog
 
 ## v0.1.1 — 2026-12-01
+- Fixed: "repaired for ..." is only said when the repair really happened; if the guild bank didn't pay, it says so.
+- Fixed: a damaged "Who pays" setting falls back to your own money, never to the guild bank.
 - Fixed: code comments cleaned up; nothing changes in the game.
 
 ## v0.1.0 — 2026-11-30

@@ -37,7 +37,16 @@ end
 
 local function Pay(guild, cost)
   RepairAllItems(guild and true or nil)
-  if DB().chat then P("repaired for " .. Money(cost) .. (guild and " from the guild bank." or ".")) end
+  -- Say it only when it happened: the vendor's repair cost is 0 afterwards.
+  C_Timer.After(0.5, function()
+    if not DB().chat then return end
+    local left = GetRepairAllCost and GetRepairAllCost() or 0
+    if MerchantFrame and MerchantFrame:IsShown() and (left or 0) > 0 then
+      P("not repaired" .. (guild and ": the guild bank didn't pay." or "."))
+    else
+      P("repaired for " .. Money(cost) .. (guild and " from the guild bank." or "."))
+    end
+  end)
 end
 
 local function Repair()
@@ -48,7 +57,7 @@ local function Repair()
   local mine = GetMoney() >= cost
   local guild = GuildCanPay(cost)
   local order = ({ guildfirst = { "guild", "mine" }, minefirst = { "mine", "guild" }, mine = { "mine" }, guild = { "guild" } })[d.mode]
-             or { "guild", "mine" }
+             or { "mine" }
   for _, who in ipairs(order) do
     if who == "guild" and guild then return Pay(true, cost) end
     if who == "mine" and mine then return Pay(false, cost) end
