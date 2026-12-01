@@ -7,12 +7,14 @@
 local BF = NeutzePantry
 if not BF or not BF.Needs or not BF.Needs("Neutze's Repair", 2) or BF.Replaces("Neutze's Repair", "NeutzePantry_Repair") then return end
 local P = BF.Printer("Neutze's Repair")
+local _, ns = ...
+local L = ns.L
 
 local MODES = {
-  { key = "guildfirst", label = "Guild bank first, then my money" },
-  { key = "minefirst",  label = "My money first, then the guild bank" },
-  { key = "mine",       label = "Only my money" },
-  { key = "guild",      label = "Only the guild bank" },
+  { key = "guildfirst", label = L["Guild bank first, then my money"] },
+  { key = "minefirst",  label = L["My money first, then the guild bank"] },
+  { key = "mine",       label = L["Only my money"] },
+  { key = "guild",      label = L["Only the guild bank"] },
 }
 
 local function DB()
@@ -50,9 +52,9 @@ local function Pay(guild, cost)
       end
     end
     if failed then
-      P("not repaired" .. (guild and ": the guild bank didn't pay." or "."))
+      P(guild and L["not repaired: the guild bank didn't pay."] or L["not repaired."])
     else
-      P("repaired for " .. Money(cost) .. (guild and " from the guild bank." or "."))
+      P((guild and L["repaired for %s from the guild bank."] or L["repaired for %s."]):format(Money(cost)))
     end
   end)
 end
@@ -71,7 +73,7 @@ local function Repair()
     if who == "mine" and mine then return Pay(false, cost) end
   end
   if d.chat then
-    P("not repaired: it costs " .. Money(cost) .. (d.mode == "guild" and " and the guild bank can't pay it." or " and you can't pay it."))
+    P((d.mode == "guild" and L["not repaired: it costs %s and the guild bank can't pay it."] or L["not repaired: it costs %s and you can't pay it."]):format(Money(cost)))
   end
 end
 BF.Repair = Repair
@@ -94,14 +96,14 @@ local function Check(parent, point, rel, x, y, text, get, set)
   return cb
 end
 
-local SEC = { group = "qol", display = 92, order = 96, page = "Repair", title = "Repair: fix your gear at the vendor" }
+local SEC = { group = "qol", display = 92, order = 96, page = L["Repair"], title = L["Repair: fix your gear at the vendor"] }
 SEC.custom = function(p, h)
   local d = DB()
-  local on = Check(p, "BOTTOMLEFT", h, 0, -6, "Repair automatically when I open a vendor that can repair (hold Shift to skip)",
+  local on = Check(p, "BOTTOMLEFT", h, 0, -6, L["Repair automatically when I open a vendor that can repair (hold Shift to skip)"],
     function() return d.on end, function(v) d.on = v end)
-  local chat = Check(p, "BOTTOMLEFT", on, 0, -2, "Say in chat what it cost", function() return d.chat end, function(v) d.chat = v end)
+  local chat = Check(p, "BOTTOMLEFT", on, 0, -2, L["Say in chat what it cost"], function() return d.chat end, function(v) d.chat = v end)
   local t = p:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  t:SetPoint("TOPLEFT", chat, "BOTTOMLEFT", 0, -10); t:SetText("Who pays:")
+  t:SetPoint("TOPLEFT", chat, "BOTTOMLEFT", 0, -10); t:SetText(L["Who pays:"])
   local boxes, prev = {}, t
   for _, m in ipairs(MODES) do
     local cb = Check(p, "BOTTOMLEFT", prev, 0, -4, m.label, function() return d.mode == m.key end, function()
@@ -113,8 +115,8 @@ SEC.custom = function(p, h)
   local note = p:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   note:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, -10)
   note:SetWidth(BF.CONTENT_W()); note:SetJustifyH("LEFT")
-  note:SetText((CanGuildBankRepair and "" or "|cffff8040This client has no guild bank repairs, so your own money pays.|r\n")
-    .. "The guild bank pays only if your guild rank allows repairs and today's limit covers the whole bill.")
+  note:SetText((CanGuildBankRepair and "" or "|cffff8040" .. L["This client has no guild bank repairs, so your own money pays."] .. "|r\n")
+    .. L["The guild bank pays only if your guild rank allows repairs and today's limit covers the whole bill."])
   SEC.height = 26 + 26 + 24 + #MODES * 28 + 40
   return note
 end

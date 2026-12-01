@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.0 — 2026-12-01
+- New: menus, buttons and chat messages in German on a German client; every other language shows English. The texts sit in `Locales.lua`, so another language is one more block there.
+
 ## v0.1.1 — 2026-12-01
 - New: new characters start with "Guild bank first, then my money" (was "My money first, then the guild bank"). A character that used Repair before keeps its setting.
 - Fixed: closing the vendor right after a repair that didn't go through no longer prints "repaired"; with the vendor closed it looks at your worn gear instead.
