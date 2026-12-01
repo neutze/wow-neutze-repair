@@ -1,6 +1,7 @@
 # Changelog
 
 ## v0.1.1 — 2026-12-01
+- New characters start with "Guild bank first, then my money" (was "My money first, then the guild bank"). A character that used Repair before keeps its setting.
 - Fixed: closing the vendor right after a repair that didn't go through no longer prints "repaired"; with the vendor closed it looks at your worn gear instead.
 - Fixed: "repaired for ..." is only said when the repair really happened; if the guild bank didn't pay, it says so.
 - Fixed: a damaged "Who pays" setting falls back to your own money, never to the guild bank.

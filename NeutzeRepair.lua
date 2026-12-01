@@ -18,7 +18,7 @@ local MODES = {
 local function DB()
   NeutzePantryCharDB = NeutzePantryCharDB or {}
   local d = NeutzePantryCharDB.repair
-  if not d then d = { on = true, mode = "minefirst", chat = true }; NeutzePantryCharDB.repair = d end
+  if not d then d = { on = true, mode = "guildfirst", chat = true }; NeutzePantryCharDB.repair = d end
   return d
 end
 
