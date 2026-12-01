@@ -40,8 +40,16 @@ local function Pay(guild, cost)
   -- Say it only when it happened: the vendor's repair cost is 0 afterwards.
   C_Timer.After(0.5, function()
     if not DB().chat then return end
-    local left = GetRepairAllCost and GetRepairAllCost() or 0
-    if MerchantFrame and MerchantFrame:IsShown() and (left or 0) > 0 then
+    local failed
+    if MerchantFrame and MerchantFrame:IsShown() then
+      failed = ((GetRepairAllCost and GetRepairAllCost()) or 0) > 0
+    else                                     -- vendor closed already: it tells no cost any more, so look at the gear
+      for slot = 1, 18 do
+        local cur, max = GetInventoryItemDurability(slot)
+        if cur and max and cur < max then failed = true; break end
+      end
+    end
+    if failed then
       P("not repaired" .. (guild and ": the guild bank didn't pay." or "."))
     else
       P("repaired for " .. Money(cost) .. (guild and " from the guild bank." or "."))
